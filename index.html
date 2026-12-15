@@ -101,6 +101,8 @@
   const msg  = document.getElementById('msg');
   const btn  = document.getElementById('btn');
 
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxbArZ5ZHG49caCEwPoASi8YwTHh9Mu3F3bkYhlTYu2DGv1sgNcLYLzJvCbHWp1mflf5Q/exec';
+
   form.onsubmit = async (e) => {
     e.preventDefault();
     msg.textContent = '';
@@ -114,14 +116,12 @@
     };
 
     try {
-      // Replace with your backend endpoint (Render / Google Apps Script / etc.)
-      const res = await fetch('https://YOUR-BACKEND-URL/api/submit', {
+      await fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify(data)
       });
-
-      if (!res.ok) throw new Error('Request failed');
 
       msg.textContent = 'Submitted successfully!';
       msg.className = 'msg ok';
